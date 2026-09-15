@@ -1,69 +1,401 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const languages = [
+  {
+    flag: "🇬🇧",
+    name: "English",
+    slug: "english",
+    level: "A1 — C1",
+    lessons: 120,
+  },
+  {
+    flag: "🇩🇪",
+    name: "Deutsch",
+    slug: "deutsch",
+    level: "A1 — C1",
+    lessons: 96,
+  },
+  {
+    flag: "🇷🇺",
+    name: "Русский",
+    slug: "russian",
+    level: "A1 — B2",
+    lessons: 80,
+  },
+  {
+    flag: "🇰🇷",
+    name: "한국어",
+    slug: "korean",
+    level: "A1 — B2",
+    lessons: 72,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-[#f7f8fc] text-slate-900">
+
+      {/* NAVBAR */}
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-xl font-bold text-white">
+              T
+            </div>
+
+            <div>
+              <h1 className="text-xl font-bold">
+                Til Academy
+              </h1>
+
+              <p className="text-xs text-slate-500">
+                Learn. Practice. Master.
+              </p>
+            </div>
+          </Link>
+
+          <nav className="hidden items-center gap-8 md:flex">
+
+            <Link
+              href="/"
+              className="text-sm font-medium text-slate-700 hover:text-indigo-600"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Bosh sahifa
+            </Link>
+
+            <Link
+              href="#courses"
+              className="text-sm font-medium text-slate-700 hover:text-indigo-600"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              Kurslar
+            </Link>
+
+            <Link
+              href="#features"
+              className="text-sm font-medium text-slate-700 hover:text-indigo-600"
+            >
+              Imkoniyatlar
+            </Link>
+
+          </nav>
+
+          <Link
+            href="/login"
+            className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            Kirish
+          </Link>
+
+        </div>
+      </header>
+
+
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2 md:items-center">
+
+          <div>
+
+            <div className="mb-6 inline-flex rounded-full bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-600">
+              🚀 Zamonaviy til o‘rganish platformasi
+            </div>
+
+            <h2 className="max-w-2xl text-5xl font-black leading-tight tracking-tight md:text-6xl">
+              Yangi tilni
+              <span className="text-indigo-600">
+                {" "}oson va qiziqarli{" "}
+              </span>
+              o‘rganing.
+            </h2>
+
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+              Ingliz, nemis, rus va boshqa tillarni interaktiv
+              darslar, testlar va amaliy mashqlar orqali o‘rganing.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+
+              <Link
+                href="/courses"
+                className="rounded-2xl bg-indigo-600 px-7 py-4 font-bold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-1 hover:bg-indigo-700"
+              >
+                Kursni boshlash →
+              </Link>
+
+              <Link
+                href="/courses"
+                className="rounded-2xl border border-slate-200 bg-white px-7 py-4 font-bold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600"
+              >
+                Kurslarni ko‘rish
+              </Link>
+
+            </div>
+
+            <div className="mt-10 flex gap-10">
+
+              <div>
+                <p className="text-2xl font-black">10K+</p>
+                <p className="text-sm text-slate-500">
+                  O‘quvchilar
+                </p>
+              </div>
+
+              <div>
+                <p className="text-2xl font-black">500+</p>
+                <p className="text-sm text-slate-500">
+                  Darslar
+                </p>
+              </div>
+
+              <div>
+                <p className="text-2xl font-black">4.9/5</p>
+                <p className="text-sm text-slate-500">
+                  Baholash
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          {/* HERO CARD */}
+
+          <div className="relative">
+
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-indigo-200 blur-3xl" />
+
+            <div className="relative rounded-[2rem] border border-slate-200 bg-white p-6 shadow-2xl">
+
+              <div className="flex items-center justify-between">
+
+                <div>
+                  <p className="text-sm text-slate-500">
+                    Bugungi progress
+                  </p>
+
+                  <h3 className="mt-1 text-2xl font-black">
+                    75%
+                  </h3>
+                </div>
+
+                <div className="text-4xl">
+                  🔥
+                </div>
+
+              </div>
+
+              <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-full w-[75%] rounded-full bg-indigo-600" />
+              </div>
+
+              <div className="mt-8 rounded-2xl bg-slate-50 p-5">
+
+                <p className="text-sm font-semibold text-slate-500">
+                  Keyingi dars
+                </p>
+
+                <h3 className="mt-2 text-xl font-bold">
+                  English — Present Simple
+                </h3>
+
+                <div className="mt-4 flex items-center justify-between">
+
+                  <span className="text-sm text-slate-500">
+                    📚 Grammar
+                  </span>
+
+                  <span className="font-bold text-indigo-600">
+                    15 min
+                  </span>
+
+                </div>
+
+              </div>
+
+              <Link
+                href="/course/english/a1/lesson/1"
+                className="mt-5 block w-full rounded-2xl bg-indigo-600 py-4 text-center font-bold text-white transition hover:bg-indigo-700"
+              >
+                Darsni davom ettirish
+              </Link>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* COURSES */}
+
+      <section id="courses" className="bg-white py-20">
+
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="mb-10">
+
+            <p className="font-semibold text-indigo-600">
+              Kurslar
+            </p>
+
+            <h2 className="mt-2 text-4xl font-black">
+              O‘rganishni boshlang
+            </h2>
+
+            <p className="mt-3 text-slate-500">
+              O‘zingizga kerakli tilni tanlang.
+            </p>
+
+          </div>
+
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+            {languages.map((language) => (
+
+              <Link
+                key={language.name}
+                href={`/course/${language.slug}`}
+                className="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-indigo-200 hover:shadow-xl"
+              >
+
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-50 text-4xl">
+                  {language.flag}
+                </div>
+
+                <h3 className="mt-6 text-xl font-black">
+                  {language.name}
+                </h3>
+
+                <p className="mt-2 text-sm text-slate-500">
+                  {language.level}
+                </p>
+
+                <div className="mt-5 flex items-center justify-between text-sm">
+
+                  <span className="text-slate-500">
+                    📚 {language.lessons} dars
+                  </span>
+
+                  <span className="font-bold text-indigo-600 transition group-hover:translate-x-1">
+                    →
+                  </span>
+
+                </div>
+
+              </Link>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* FEATURES */}
+
+      <section id="features" className="py-20">
+
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="mx-auto max-w-2xl text-center">
+
+            <p className="font-semibold text-indigo-600">
+              Nega Til Academy?
+            </p>
+
+            <h2 className="mt-3 text-4xl font-black">
+              Oddiy kurs emas.
+            </h2>
+
+            <p className="mt-4 text-slate-500">
+              Til o‘rganishni odatga aylantiradigan tizim.
+            </p>
+
+          </div>
+
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+
+            <Feature
+              icon="🎯"
+              title="Aniq maqsad"
+              text="Har kuni o‘zingizga kerakli miqdorda dars bajaring."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <Feature
+              icon="🔥"
+              title="Streak"
+              text="Har kuni mashq qiling va ketma-ket kunlar rekordini oshiring."
+            />
+
+            <Feature
+              icon="🏆"
+              title="Achievement"
+              text="Natijalaringiz uchun badge va XP yig‘ing."
+            />
+
+          </div>
+
         </div>
-      </main>
+
+      </section>
+
+
+      {/* FOOTER */}
+
+      <footer className="border-t border-slate-200 bg-white py-8">
+
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 text-sm text-slate-500 md:flex-row">
+
+          <p>
+            © 2026 Til Academy
+          </p>
+
+          <p>
+            Learn. Practice. Master.
+          </p>
+
+        </div>
+
+      </footer>
+
+    </main>
+  );
+}
+
+
+function Feature({
+  icon,
+  title,
+  text,
+}: {
+  icon: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-2xl">
+        {icon}
+      </div>
+
+      <h3 className="mt-6 text-xl font-black">
+        {title}
+      </h3>
+
+      <p className="mt-3 leading-7 text-slate-500">
+        {text}
+      </p>
+
     </div>
   );
 }
